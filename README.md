@@ -2,12 +2,12 @@
 
 Ask Claude a question from Codex, or ask Codex from Claude Desktop. The reply comes back to the chat you started in. Start on one computer. If you have more, pair Macs and Windows PCs on your local network and choose which computer answers.
 
-## Download v1.14.0
+## Download v1.15.0
 
 | Your computer | Download | After extracting the entire ZIP |
 | --- | --- | --- |
-| Windows 11 | [Windows installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.14.0/Local-Relay-for-Windows-1.14.0.zip) | Open **Local Relay Setup.cmd** and choose **1 – Install or update both plugins**. |
-| macOS | [Mac installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.14.0/Local-Relay-for-Mac-1.14.0.zip) | Open **Local Relay Setup** and choose **Install or update both plugins**. |
+| Windows 11 | [Windows installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.15.0/Local-Relay-for-Windows-1.15.0.zip) | Open **Local Relay Setup.cmd** and choose **1 – Install or update both plugins**. |
+| macOS | [Mac installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.15.0/Local-Relay-for-Mac-1.15.0.zip) | Open **Local Relay Setup** and choose **Install or update both plugins**. |
 
 Each ZIP includes **Start Here.txt**. You’ll need Codex, Claude Desktop, and Claude Code. On Windows, install native Node.js 24 or later, Git for Windows, and the native Codex CLI. On Mac, put the ChatGPT or Codex desktop app in Applications. The Mac Setup app is locally signed. If your Mac requires notarized apps, the ZIP also includes manual plugin packages.
 
@@ -16,6 +16,7 @@ Sign in to Codex with ChatGPT and to Claude Code with a supported Claude subscri
 ## Try it
 
 - **In Codex**, say “Using Local Relay, ask Claude on this device for one name for a moon.”
+- **To use Opus 5.6**, start a fresh Codex chat after updating. Try “Using Local Relay, ask Claude Opus 5.6 at Max effort to review the onboarding flow in this screenshot.” Attach the screenshot.
 - **In Claude Desktop**, say “Using Local Relay, ask Codex on this device for one name for a star.”
 - **To see what’s running**, choose **Open agent dashboard** in Setup. It shows visible active Codex and Claude agents by device. A dash means that device’s count is unavailable. [Open your local dashboard](http://127.0.0.1:47832/)
 
