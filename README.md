@@ -15,8 +15,8 @@ Sign in to Codex with ChatGPT and to Claude Code with a supported Claude subscri
 
 ## Try it
 
-- **In Codex**, say “Using Local Relay, ask Claude on this device for one name for a moon.”
-- **To use Opus 5.6**, start a fresh Codex chat after updating. Try “Using Local Relay, ask Claude Opus 5.6 at Max effort to review the onboarding flow in this screenshot.” Attach the screenshot.
+- **In Codex**, say “Using Local Relay, ask Opus 5.6 on this device for one name for a moon.”
+- **For Opus**, use only the latest supported release, currently **Opus 5.6**. Name it explicitly and check the model reported in the reply. If it is unavailable, update Local Relay and start a fresh Codex chat. Avoid falling back to earlier models. Try “Using Local Relay, ask Claude Opus 5.6 at Max effort to review the onboarding flow in this screenshot.” Attach the screenshot.
 - **In Claude Desktop**, say “Using Local Relay, ask Codex on this device for one name for a star.”
 - **To see what’s running**, choose **Open agent dashboard** in Setup. It shows visible active Codex and Claude agents by device. A dash means that device’s count is unavailable. [Open your local dashboard](http://127.0.0.1:47832/)
 
