@@ -1,0 +1,36 @@
+name: Publish verified Local Relay downloads
+on:
+  push:
+    branches: [main]
+    paths: ['installers/latest.json']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify both installers, publish, and compare both downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd installers
+          version=$(jq -er '.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+$"))' latest.json)
+          mac="Local-Relay-for-Mac-$version.zip"
+          windows="Local-Relay-for-Windows-$version.zip"
+          printf '%s  %s\n' "$(jq -er '.platforms.darwin.sha256' latest.json)" "$mac" "$(jq -er '.platforms.win32.sha256' latest.json)" "$windows" > "$RUNNER_TEMP/checksums"
+          sha256sum --check "$RUNNER_TEMP/checksums"
+          if ! gh release view "v$version" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "v$version" "$mac" "$windows" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Local Relay $version for Mac and Windows" --notes 'Download and extract the ZIP for your platform. Open Local Relay Setup and choose Install or update both plugins. See the setup guide for model selection, batches and optional agent dependencies.'
+          fi
+          mkdir "$RUNNER_TEMP/downloads"
+          cd "$RUNNER_TEMP/downloads"
+          gh release download "v$version" --repo "$GITHUB_REPOSITORY" --pattern '*.zip'
+          sha256sum --check "$RUNNER_TEMP/checksums"
