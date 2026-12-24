@@ -1,14 +1,14 @@
 {
   "product": "local-relay",
-  "version": "1.16.1",
-  "sha256": "8cac97693f648dac05a2248845d8e4903ad3874f03ffd5830757579d3b793ed3",
-  "sourceDigest": "146e5d2a9778ec5bd70fd388e5007c8079aa0892a5cf02fad5b0125c09d01bba",
+  "version": "1.16.2",
+  "sha256": "06a7174b658e83cfafc4ad5a74e61a78fbe2b45a6c064a655e2bf721da2240f5",
+  "sourceDigest": "e2c90c7ab3b1e1db9a9ea88e75054b46ab62cc904c9a4729fc79682cc3234b6f",
   "platforms": {
     "darwin": {
-      "sha256": "8cac97693f648dac05a2248845d8e4903ad3874f03ffd5830757579d3b793ed3"
+      "sha256": "06a7174b658e83cfafc4ad5a74e61a78fbe2b45a6c064a655e2bf721da2240f5"
     },
     "win32": {
-      "sha256": "db5e9570d050e62b0621f2596a066e15a5688b58fd2b19eea3c5c6d60c160abd"
+      "sha256": "a3ccf43fcf1cb41f0efa97f5ba0ca1f1701814e3f3d2e5b310ef271db24b5738"
     }
   }
 }
