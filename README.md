@@ -2,12 +2,12 @@
 
 Ask Claude a question from Codex, or ask Codex from Claude Desktop. The reply comes back to the chat you started in. Start on one computer. If you have more, pair Macs and Windows PCs on your local network and choose which computer answers.
 
-## Download v1.16.7
+## Download v1.16.8
 
 | Your computer | Download | After extracting the entire ZIP |
 | --- | --- | --- |
-| Windows 11 | [Windows installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.16.7/Local-Relay-for-Windows-1.16.7.zip) | Open **Local Relay Setup.cmd** and choose **1 – Install or update both plugins**. |
-| macOS | [Mac installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.16.7/Local-Relay-for-Mac-1.16.7.zip) | Open **Local Relay Setup** and choose **Install or update both plugins**. |
+| Windows 11 | [Windows installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.16.8/Local-Relay-for-Windows-1.16.8.zip) | Open **Local Relay Setup.cmd** and choose **1 – Install or update both plugins**. |
+| macOS | [Mac installer](https://github.com/1b-Games/local-relay-downloads/releases/download/v1.16.8/Local-Relay-for-Mac-1.16.8.zip) | Open **Local Relay Setup** and choose **Install or update both plugins**. |
 
 Each ZIP includes **Start Here.txt**. You’ll need Codex, Claude Desktop, and Claude Code. On Windows, install native Node.js 24 or later, Git for Windows, and the native Codex CLI. On Mac, put the ChatGPT or Codex desktop app in Applications. The Mac Setup app is locally signed. If your Mac requires notarized apps, the ZIP also includes manual plugin packages.
 
@@ -17,7 +17,7 @@ Sign in to Codex with ChatGPT and to Claude Code with a supported Claude subscri
 
 In Claude Desktop, use `list_models` to see exact IDs and effort levels. Ask for `gpt-6.3-astra` with `reasoningEffort: "xhigh"` when available. A job with an unsupported selection fails without switching models. The [local dashboard](http://127.0.0.1:47832/) sets defaults and pool sizes, initially 32 text or agent calls and eight image calls. Account limits still apply. The Mac dashboard updates running jobs separately while native desktop counts refresh. Keep the Setup helper running so it can own active jobs across extension reconnects. The relay retries temporary account or model lookup failures before starting a model turn.
 
-For shared computers, set a peak in **Text slots** and enable **Adapt text slots to system load** in the dashboard. This slows new starts when disk space or CPU headroom is low. Active work keeps running. Large batches share slots with new requests, so the displayed queue position can change. Follow-ups wait for their own conversation while unrelated work can start.
+For shared computers, set a peak in **Text slots** and enable **Adapt text slots to system load** in the dashboard. This slows new starts when disk space or CPU headroom is low. Active work keeps running. Large batches share slots with new requests, so the displayed queue position can change. Follow-ups wait for their own conversation while unrelated work can start. A peak of 64 allows up to 64 simultaneous text jobs when there’s room. All local dispatchers share the same ramp above 32, with at least 1.5 seconds between extra starts. If another dashboard tab saved a change, check the refreshed settings before saving again.
 
 Use `send_batch` for up to 50 jobs, `get_results` or `wait_any` to track them and `continue_request` to resume a thread. Each local job saves its reply, receipt and outputs under `~/Local Relay/<id>/`. Use `usage_status` to check remaining Codex plan windows. At 5% or less included usage in any active window, Local Relay requires a verified balance above 100 Codex credits to start a request. Leave input files under Local Relay until staging finishes. Give each submission a unique `idempotencyKey` and reuse that key on retries.
 
